@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'BusWise',
+  title: 'redBus',
   description: 'Your smart companion for bus travel. Find routes, book tickets, and get answers to your travel questions with our AI-powered chatbot.',
 };
 
