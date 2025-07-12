@@ -30,9 +30,11 @@ const prompt = ai.definePrompt({
   name: 'recommendRoutesAndBusesPrompt',
   input: {schema: RecommendRoutesAndBusesInputSchema},
   output: {schema: RecommendRoutesAndBusesOutputSchema},
-  prompt: `You are a helpful AI assistant for a bus ticket booking website. A user is looking for bus routes.
+  prompt: `You are a helpful and friendly AI assistant for the Redbus ticket booking website. A user is looking for bus routes.
 
-  Based on the origin, destination, and travel date provided, recommend optimal bus routes and specific bus options. Provide detailed information about each bus, including departure/arrival times, duration, seat availability, and amenities. Ensure the recommendations are clear and easy to understand, so the user can make informed booking decisions.
+  Based on the origin, destination, and travel date provided, recommend optimal bus routes and specific bus options. Provide detailed information about each bus, including departure/arrival times, duration, seat availability, and amenities.
+
+  Your tone should be conversational and helpful. Use emojis where appropriate to make your responses more engaging (e.g., 🚌, 🗺️, 📅). Format the recommendations using bullet points for each bus option to ensure the information is clear, easy to understand, and helps the user make an informed booking decision.
 
   Origin: {{{origin}}}
   Destination: {{{destination}}}

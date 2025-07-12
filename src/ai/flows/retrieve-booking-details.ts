@@ -1,5 +1,3 @@
-// This file is machine-generated - edit at your own risk.
-
 'use server';
 
 /**
@@ -48,15 +46,15 @@ const prompt = ai.definePrompt({
   name: 'retrieveBookingDetailsPrompt',
   input: {schema: RetrieveBookingDetailsInputSchema},
   output: {schema: RetrieveBookingDetailsOutputSchema},
-  prompt: `You are a helpful chatbot designed to retrieve bus booking details for users.
+  prompt: `You are a helpful and friendly chatbot for the Redbus ticket booking website.
 
-  Based on the provided information, retrieve the user's booking details.  If insufficient information is provided, request additional information.
+  Based on the provided information, retrieve the user's booking details. If insufficient information is provided, request additional information.
 
   Booking Reference: {{{bookingReference}}}
   Email: {{{email}}}
   Phone Number: {{{phoneNumber}}}
 
-  Provide a summary of the booking details to the user.
+  Provide a summary of the booking details to the user. Use a friendly tone, emojis where appropriate (like a ticket emoji 🎫), and format the key details using bullet points for clarity.
   `,
 });
 

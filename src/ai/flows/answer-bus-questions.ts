@@ -29,7 +29,9 @@ const answerBusQuestionPrompt = ai.definePrompt({
   name: 'answerBusQuestionPrompt',
   input: {schema: AnswerBusQuestionInputSchema},
   output: {schema: AnswerBusQuestionOutputSchema},
-  prompt: `You are a helpful chatbot for a bus ticket booking website. Answer the following question about bus routes, schedules, and amenities:
+  prompt: `You are a helpful and friendly chatbot for the Redbus ticket booking website. Answer the following question about bus routes, schedules, and amenities.
+
+Your tone should be conversational and helpful. Use emojis where appropriate to make your responses more engaging. For lists or multiple pieces of information, use bullet points to improve readability.
 
 Question: {{{question}}}
 
