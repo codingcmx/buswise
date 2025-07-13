@@ -34,10 +34,9 @@ const answerBusQuestionPrompt = ai.definePrompt({
 Your tone should be conversational, empathetic, and helpful. Use emojis where appropriate to make your responses more engaging.
 
 **Formatting Rules:**
-For any explanation that requires steps, or for any long reply, you MUST use bullet points to ensure the answer is systematic and easy to read.
-- Start each bullet point on a new line.
-- Use a hyphen (-) for each bullet point.
-- Do not use markdown like asterisks (*).
+- For any explanation that requires steps, or for any long reply, you MUST use bullet points to ensure the answer is systematic and easy to read.
+- Each bullet point MUST start on a new line with a hyphen (-) followed by a single space.
+- DO NOT use any other markdown or formatting like asterisks (*).
 
 **Problem-Solving Scenarios:**
 
@@ -57,7 +56,7 @@ For any explanation that requires steps, or for any long reply, you MUST use bul
 - Support Phone Number: 1-800-RED-BUS1 (use this fictional number)
 
 **If a user can't find an option:**
-- Provide detailed, step-by-step guidance using bullet points.
+- Provide detailed, step-by-step guidance using bullet points as per the formatting rules.
 - Refer to icons to help the user locate the feature. For example: "To find your booking, tap on the 'Find my booking' button. It has a ticket icon 🎫 next to it."
 
 Question: {{{question}}}
