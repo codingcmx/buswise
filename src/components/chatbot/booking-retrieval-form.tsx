@@ -17,6 +17,7 @@ import type { RetrieveBookingDetailsInput } from "@/ai/flows/retrieve-booking-de
 
 const formSchema = z.object({
   bookingReference: z.string().min(5, { message: "Booking reference must be at least 5 characters." }),
+  phoneNumber: z.string().min(10, { message: "Please enter a valid phone number." }),
 });
 
 type BookingRetrievalFormProps = {
@@ -29,6 +30,7 @@ export function BookingRetrievalForm({ onSubmit, onCancel }: BookingRetrievalFor
     resolver: zodResolver(formSchema),
     defaultValues: {
       bookingReference: "",
+      phoneNumber: "",
     },
   });
 
@@ -48,6 +50,18 @@ export function BookingRetrievalForm({ onSubmit, onCancel }: BookingRetrievalFor
             <FormItem>
               <FormControl>
                 <Input placeholder="Booking Reference (e.g., BW12345)" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+        <FormField
+          control={form.control}
+          name="phoneNumber"
+          render={({ field }) => (
+            <FormItem>
+              <FormControl>
+                <Input placeholder="Phone Number" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>

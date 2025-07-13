@@ -14,7 +14,7 @@ import { BusSearchForm } from "./bus-search-form";
 import { BookingRetrievalForm } from "./booking-retrieval-form";
 import { getAiAnswer, getRecommendedRoutes, getBookingDetails } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
-import type { RecommendRoutesAndBusesInput } from "@/ai/flows/recommend-routes-and-buses";
+import type { RecommendRoutesAndBusesInput, RecommendRoutesAndBusesOutput } from "@/ai/flows/recommend-routes-and-buses";
 import type { RetrieveBookingDetailsInput } from "@/ai/flows/retrieve-booking-details";
 import { BookingDetailsDisplay } from "./booking-details-display";
 import { BusRecommendationDisplay } from "./bus-recommendation-display";
@@ -40,7 +40,7 @@ export function Chatbot() {
         },
       ]);
     }
-  }, [messages.length]);
+  }, []);
 
   useEffect(() => {
     // Scroll to bottom when new messages are added
@@ -59,7 +59,7 @@ export function Chatbot() {
       systemMessage = "Great! Please provide your travel details below.";
     } else if (action === 'booking') {
       setActiveForm('booking');
-      systemMessage = "Sure, I can help with that. Please enter your booking reference number.";
+      systemMessage = "Sure, I can help with that. Please enter your booking reference and phone number.";
     } else {
        setActiveForm(null);
        systemMessage = "Of course. What would you like to know?";
@@ -95,7 +95,7 @@ export function Chatbot() {
       if (result.success) {
         let content: React.ReactNode;
         if (type === 'search') {
-            content = <BusRecommendationDisplay recommendations={result.data} />;
+            content = <BusRecommendationDisplay recommendations={result.data as RecommendRoutesAndBusesOutput} />;
         } else { // booking
             content = <BookingDetailsDisplay details={result.data as string} />;
         }
