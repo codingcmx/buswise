@@ -1,7 +1,7 @@
 "use server";
 
 import { answerBusQuestion, type AnswerBusQuestionInput } from "@/ai/flows/answer-bus-questions";
-import { recommendRoutesAndBuses, type RecommendRoutesAndBusesInput } from "@/ai/flows/recommend-routes-and-buses";
+import { recommendRoutesAndBuses, type RecommendRoutesAndBusesInput, type RecommendRoutesAndBusesOutput } from "@/ai/flows/recommend-routes-and-buses";
 import { retrieveBookingDetails, type RetrieveBookingDetailsInput } from "@/ai/flows/retrieve-booking-details";
 
 export async function getAiAnswer(input: AnswerBusQuestionInput) {
@@ -14,10 +14,10 @@ export async function getAiAnswer(input: AnswerBusQuestionInput) {
   }
 }
 
-export async function getRecommendedRoutes(input: RecommendRoutesAndBusesInput) {
+export async function getRecommendedRoutes(input: RecommendRoutesAndBusesInput): Promise<{success: true, data: RecommendRoutesAndBusesOutput} | {success: false, error: string}> {
   try {
-    const { recommendation } = await recommendRoutesAndBuses(input);
-    return { success: true, data: recommendation };
+    const result = await recommendRoutesAndBuses(input);
+    return { success: true, data: result };
   } catch (error) {
     console.error("Error recommending routes:", error);
     return { success: false, error: "Sorry, I couldn't find any routes. Please check your inputs and try again." };

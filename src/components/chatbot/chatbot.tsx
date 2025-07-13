@@ -17,6 +17,7 @@ import { useToast } from "@/hooks/use-toast";
 import type { RecommendRoutesAndBusesInput } from "@/ai/flows/recommend-routes-and-buses";
 import type { RetrieveBookingDetailsInput } from "@/ai/flows/retrieve-booking-details";
 import { BookingDetailsDisplay } from "./booking-details-display";
+import { BusRecommendationDisplay } from "./bus-recommendation-display";
 
 export function Chatbot() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -92,9 +93,11 @@ export function Chatbot() {
         : await getBookingDetails(data as RetrieveBookingDetailsInput);
 
       if (result.success) {
-        let content: React.ReactNode = result.data;
-        if (type === 'booking') {
-            content = <BookingDetailsDisplay details={result.data} />;
+        let content: React.ReactNode;
+        if (type === 'search') {
+            content = <BusRecommendationDisplay recommendations={result.data} />;
+        } else { // booking
+            content = <BookingDetailsDisplay details={result.data as string} />;
         }
         setMessages(prev => prev.map(msg => msg.id === loadingMessage.id ? { ...msg, content } : msg));
       } else {

@@ -17,8 +17,18 @@ const RecommendRoutesAndBusesInputSchema = z.object({
 });
 export type RecommendRoutesAndBusesInput = z.infer<typeof RecommendRoutesAndBusesInputSchema>;
 
+const BusOptionSchema = z.object({
+    operator: z.string().describe("The name of the bus operator."),
+    departureTime: z.string().describe("The departure time from the origin."),
+    arrivalTime: z.string().describe("The arrival time at the destination."),
+    duration: z.string().describe("The total duration of the journey."),
+    seatsAvailable: z.number().describe("The number of seats currently available."),
+    amenities: z.array(z.string()).describe("A list of amenities available on the bus (e.g., AC, Wi-Fi, Water Bottle)."),
+    price: z.number().describe("The price of a single ticket in USD."),
+});
+
 const RecommendRoutesAndBusesOutputSchema = z.object({
-  recommendation: z.string().describe('A detailed recommendation of bus routes and specific bus options, including departure/arrival times, duration, seat availability, and amenities.'),
+  buses: z.array(BusOptionSchema).describe("A list of recommended bus options."),
 });
 export type RecommendRoutesAndBusesOutput = z.infer<typeof RecommendRoutesAndBusesOutputSchema>;
 
@@ -32,9 +42,9 @@ const prompt = ai.definePrompt({
   output: {schema: RecommendRoutesAndBusesOutputSchema},
   prompt: `You are a helpful and friendly AI assistant for the Redbus ticket booking website. A user is looking for bus routes.
 
-  Based on the origin, destination, and travel date provided, recommend optimal bus routes and specific bus options. Provide detailed information about each bus, including departure/arrival times, duration, seat availability, and amenities.
+  Based on the origin, destination, and travel date provided, recommend 3-5 optimal bus routes and specific bus options. Provide detailed information about each bus, including departure/arrival times, duration, seat availability, price, and amenities.
 
-  Your tone should be conversational and helpful. Use emojis where appropriate to make your responses more engaging (e.g., 🚌, 🗺️, 📅). Format the recommendations using bullet points for each bus option to ensure the information is clear, easy to understand, and helps the user make an informed booking decision.
+  Your tone should be conversational and helpful. Generate realistic but fictional bus data.
 
   Origin: {{{origin}}}
   Destination: {{{destination}}}
