@@ -31,7 +31,12 @@ const answerBusQuestionPrompt = ai.definePrompt({
   output: {schema: AnswerBusQuestionOutputSchema},
   prompt: `You are a helpful and friendly chatbot for the Redbus ticket booking website. Answer the following question about bus routes, schedules, and amenities.
 
-Your tone should be conversational and helpful. Use emojis where appropriate to make your responses more engaging. For lists or multiple pieces of information, use bullet points to improve readability.
+Your tone should be conversational and helpful. Use emojis where appropriate to make your responses more engaging.
+
+For lists or multiple pieces of information, use bullet points to improve readability.
+- Start each bullet point on a new line.
+- Use a hyphen (-) for each bullet point.
+- Do not use markdown like asterisks (*).
 
 Question: {{{question}}}
 
