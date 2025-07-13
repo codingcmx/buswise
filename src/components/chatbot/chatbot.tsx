@@ -6,24 +6,21 @@ import { nanoid } from "nanoid";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Textarea } from "@/components/ui/textarea";
 import { Button } from "@/components/ui/button";
-import { SendHorizonal, Bot, User, CircleHelp, Search, Ticket } from "lucide-react";
+import { SendHorizonal } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ChatMessageBubble } from "./chat-message";
 import { ChatActions } from "./chat-actions";
-import { BusSearchForm } from "./bus-search-form";
 import { BookingRetrievalForm } from "./booking-retrieval-form";
-import { getAiAnswer, getRecommendedRoutes, getBookingDetails } from "@/app/actions";
+import { getAiAnswer, getBookingDetails } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
-import type { RecommendRoutesAndBusesInput, RecommendRoutesAndBusesOutput } from "@/ai/flows/recommend-routes-and-buses";
 import type { RetrieveBookingDetailsInput } from "@/ai/flows/retrieve-booking-details";
 import { BookingDetailsDisplay } from "./booking-details-display";
-import { BusRecommendationDisplay } from "./bus-recommendation-display";
 
 export function Chatbot() {
   const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [input, setInput] = useState("");
   const [isPending, startTransition] = useTransition();
-  const [activeForm, setActiveForm] = useState<'search' | 'booking' | null>(null);
+  const [activeForm, setActiveForm] = useState<'booking' | null>(null);
 
   const scrollAreaRef = useRef<HTMLDivElement>(null);
   const { toast } = useToast();
@@ -52,12 +49,9 @@ export function Chatbot() {
     }
   }, [messages]);
 
-  const handleActionSelect = (action: 'search' | 'booking' | 'faq') => {
+  const handleActionSelect = (action: 'booking' | 'faq') => {
     let systemMessage = "";
-    if (action === 'search') {
-      setActiveForm('search');
-      systemMessage = "Great! Please provide your travel details below.";
-    } else if (action === 'booking') {
+    if (action === 'booking') {
       setActiveForm('booking');
       systemMessage = "Sure, I can help with that. Please enter your PNR number and phone number.";
     } else {
@@ -71,14 +65,10 @@ export function Chatbot() {
     ]);
   };
   
-  const handleFormSubmit = async (type: 'search' | 'booking', data: any) => {
+  const handleFormSubmit = async (type: 'booking', data: any) => {
     setActiveForm(null);
     let userMessageContent = "";
-    if (type === 'search') {
-      const { origin, destination, travelDate } = data as RecommendRoutesAndBusesInput;
-      const formattedDate = new Date(travelDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
-      userMessageContent = `Find buses from ${origin} to ${destination} on ${formattedDate}`;
-    } else {
+    if (type === 'booking') {
       userMessageContent = `Find my booking with PNR: ${(data as RetrieveBookingDetailsInput).pnrNumber}`;
     }
     
@@ -88,17 +78,11 @@ export function Chatbot() {
     setMessages(prev => [...prev, userMessage, loadingMessage]);
 
     startTransition(async () => {
-      const result = type === 'search' 
-        ? await getRecommendedRoutes(data as RecommendRoutesAndBusesInput) 
-        : await getBookingDetails(data as RetrieveBookingDetailsInput);
+      const result = await getBookingDetails(data as RetrieveBookingDetailsInput);
 
       if (result.success) {
         let content: React.ReactNode;
-        if (type === 'search') {
-            content = <BusRecommendationDisplay recommendations={result.data as RecommendRoutesAndBusesOutput} />;
-        } else { // booking
-            content = <BookingDetailsDisplay details={result.data as string} />;
-        }
+        content = <BookingDetailsDisplay details={result.data as string} />;
         setMessages(prev => prev.map(msg => msg.id === loadingMessage.id ? { ...msg, content } : msg));
       } else {
         setMessages(prev => prev.map(msg => msg.id === loadingMessage.id ? { ...msg, content: result.error || 'An unexpected error occurred.' } : msg));
@@ -168,14 +152,13 @@ export function Chatbot() {
         </AnimatePresence>
       </ScrollArea>
       <div className="p-4 border-t bg-sidebar-background border-sidebar-border">
-         {activeForm === 'search' && <BusSearchForm onSubmit={data => handleFormSubmit('search', data)} onCancel={() => setActiveForm(null)} />}
          {activeForm === 'booking' && <BookingRetrievalForm onSubmit={data => handleFormSubmit('booking', data)} onCancel={() => setActiveForm(null)} />}
          {activeForm === null && (
             <form onSubmit={handleSendMessage} className="flex items-start gap-2">
                 <Textarea
                     value={input}
                     onChange={(e) => setInput(e.target.value)}
-                    placeholder="Ask a question or describe your trip..."
+                    placeholder="Ask a question..."
                     className="flex-1 resize-none bg-background focus-visible:ring-primary"
                     rows={1}
                     onKeyDown={(e) => {
