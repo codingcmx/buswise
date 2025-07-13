@@ -30,6 +30,6 @@ export async function getBookingDetails(input: RetrieveBookingDetailsInput) {
     return { success: true, data: bookingDetails };
   } catch (error) {
     console.error("Error retrieving booking details:", error);
-    return { success: false, error: "Sorry, I couldn't find that booking. Please double-check your reference number." };
+    return { success: false, error: "Sorry, I couldn't find that booking. Please double-check your PNR number." };
   }
 }

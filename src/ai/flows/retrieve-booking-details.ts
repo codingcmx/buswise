@@ -12,9 +12,9 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const RetrieveBookingDetailsInputSchema = z.object({
-  bookingReference: z
+  pnrNumber: z
     .string()
-    .describe('The booking reference number.'),
+    .describe('The PNR number of the booking.'),
   email: z.string().email().optional().describe('The email used for booking.'),
   phoneNumber: z
     .string()
@@ -50,7 +50,7 @@ const prompt = ai.definePrompt({
 
   Based on the provided information, retrieve the user's booking details. If insufficient information is provided, request additional information.
 
-  Booking Reference: {{{bookingReference}}}
+  PNR Number: {{{pnrNumber}}}
   Email: {{{email}}}
   Phone Number: {{{phoneNumber}}}
 

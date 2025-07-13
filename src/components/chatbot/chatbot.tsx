@@ -59,7 +59,7 @@ export function Chatbot() {
       systemMessage = "Great! Please provide your travel details below.";
     } else if (action === 'booking') {
       setActiveForm('booking');
-      systemMessage = "Sure, I can help with that. Please enter your booking reference and phone number.";
+      systemMessage = "Sure, I can help with that. Please enter your PNR number and phone number.";
     } else {
        setActiveForm(null);
        systemMessage = "Of course. What would you like to know?";
@@ -79,7 +79,7 @@ export function Chatbot() {
       const formattedDate = new Date(travelDate).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
       userMessageContent = `Find buses from ${origin} to ${destination} on ${formattedDate}`;
     } else {
-      userMessageContent = `Find my booking with reference: ${(data as RetrieveBookingDetailsInput).bookingReference}`;
+      userMessageContent = `Find my booking with PNR: ${(data as RetrieveBookingDetailsInput).pnrNumber}`;
     }
     
     const userMessage: ChatMessage = { id: nanoid(), role: "user", content: userMessageContent, timestamp: new Date() };

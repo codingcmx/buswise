@@ -16,7 +16,7 @@ import { Search } from "lucide-react";
 import type { RetrieveBookingDetailsInput } from "@/ai/flows/retrieve-booking-details";
 
 const formSchema = z.object({
-  bookingReference: z.string().min(5, { message: "Booking reference must be at least 5 characters." }),
+  pnrNumber: z.string().min(5, { message: "PNR number must be at least 5 characters." }),
   phoneNumber: z.string().min(10, { message: "Please enter a valid phone number." }),
 });
 
@@ -29,7 +29,7 @@ export function BookingRetrievalForm({ onSubmit, onCancel }: BookingRetrievalFor
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
-      bookingReference: "",
+      pnrNumber: "",
       phoneNumber: "",
     },
   });
@@ -45,11 +45,11 @@ export function BookingRetrievalForm({ onSubmit, onCancel }: BookingRetrievalFor
       <form onSubmit={form.handleSubmit(handleFormSubmit)} className="space-y-4">
         <FormField
           control={form.control}
-          name="bookingReference"
+          name="pnrNumber"
           render={({ field }) => (
             <FormItem>
               <FormControl>
-                <Input placeholder="Booking Reference (e.g., BW12345)" {...field} />
+                <Input placeholder="PNR Number (e.g., BW12345)" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
