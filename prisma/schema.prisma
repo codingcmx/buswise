@@ -1,0 +1,77 @@
+datasource db {
+  provider = "sqlite"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model User {
+  id            String   @id @default(uuid())
+  email         String   @unique
+  password_hash String
+  created_at    DateTime @default(now())
+  businesses    Business[]
+}
+
+model Business {
+  id              String           @id @default(uuid())
+  owner_user_id   String
+  owner           User             @relation(fields: [owner_user_id], references: [id])
+  name            String
+  phone_number    String           @unique // In real app this would be the Twilio number
+  industry        String
+  timezone        String
+  created_at      DateTime         @default(now())
+  config          BusinessConfig?
+  call_logs       CallLog[]
+  appointments    Appointment[]
+  faqs            FAQ[]
+}
+
+model BusinessConfig {
+  id                           String   @id @default(uuid())
+  business_id                  String   @unique
+  business                     Business @relation(fields: [business_id], references: [id])
+  greeting_script              String?
+  closing_script               String?
+  calendar_type                String? // e.g., "cal.com", "google_calendar"
+  calendar_config_json         String? // Store JSON config for calendar
+  booking_aggressiveness_level String? // e.g., "low", "medium", "high"
+}
+
+model CallLog {
+  id             String       @id @default(uuid())
+  business_id    String
+  business       Business     @relation(fields: [business_id], references: [id])
+  call_sid       String?      @unique
+  caller_number  String
+  transcript     String       // JSON or text of whole chat
+  call_summary   String?
+  intent         String?
+  appointment_id String?
+  appointment    Appointment? @relation(fields: [appointment_id], references: [id])
+  status         String       @default("in-progress")
+  created_at     DateTime     @default(now())
+}
+
+model Appointment {
+  id             String    @id @default(uuid())
+  business_id    String
+  business       Business  @relation(fields: [business_id], references: [id])
+  customer_name  String
+  customer_phone String
+  service_name   String
+  start_time     DateTime
+  end_time       DateTime
+  status         String // e.g., "confirmed", "cancelled"
+  call_logs      CallLog[]
+}
+
+model FAQ {
+  id          String   @id @default(uuid())
+  business_id String
+  business    Business @relation(fields: [business_id], references: [id])
+  question    String
+  answer      String
+}
